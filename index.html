@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- SEO 기본 메타 태그 -->
+  <title>만 나이 계산기 – 생년월일 만 나이·연 나이·띠·D-day 즉시 계산</title>
+  <meta name="description" content="생년월일을 입력하면 만 나이 통일법 기준 정확한 만 나이, 연 나이, 세는 나이, 12지신 띠, 별자리, 다음 생일 D-day와 출생연도별 나이표를 한눈에 계산하세요. 무료·무가입·기기 내 즉시 계산." />
+  <meta name="keywords" content="만 나이 계산기, 나이 계산기, 만나이계산, 연 나이 계산, 세는 나이, 출생연도별 나이표, 만 나이 통일법, 다음 생일 디데이, 띠 계산기" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1D4ED8" id="metaThemeColor" />
+
+  <!-- 테마 깜빡임 방지 초기 스크립트 -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('man_nai_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- OpenGraph (카카오톡·네이버·페이스북 공유) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="만나이계산기" />
+  <meta property="og:title" content="만 나이 계산기 – 생년월일 만 나이·연 나이·띠·D-day 즉시 계산" />
+  <meta property="og:description" content="생년월일만 입력하면 만 나이, 연 나이, 세는 나이, 띠, 별자리, 다음 생일까지 남은 날짜를 바로 확인하고 가족 나이도 저장해 보세요." />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="만 나이 계산기 – 생년월일 만 나이·연 나이·띠·D-day 즉시 계산" />
+  <meta name="twitter:description" content="생년월일만 입력하면 만 나이, 연 나이, 세는 나이, 띠, 별자리, 다음 생일까지 남은 날짜를 바로 확인하세요." />
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D4ED8'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-size='30' font-weight='700' fill='white'%3E만%3C/text%3E%3C/svg%3E" />
+
+  <!-- 한글 웹폰트 (Pretendard + 숫자 정렬용 IBM Plex Mono) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!--
+    ================================================================
+    [수익화 연동 안내] Google AdSense 승인 후 아래 주석을 해제하고
+    본인의 게시자 ID (ca-pub-XXXXXXXXXXXXXXXX)를 입력하세요.
+    ================================================================
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+
+  <!-- Schema.org 구조화 데이터 (WebApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "만나이계산기",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ko",
+        "description": "생년월일만 입력하면 만 나이, 연 나이, 세는 나이, 12지신 띠, 별자리, 다음 생일 D-day를 즉시 계산하는 무료 웹 계산기",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "만 나이 통일법 시행 이후 무엇이 달라지나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2023년 6월 28일부터 시행된 만 나이 통일법에 따라 법령·계약·공문서 등에서 별도 규정이 없으면 만 나이를 기본으로 사용합니다. 일상생활과 행정 업무에서 나이 혼선을 줄이는 것이 목적입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "술·담배 구매 가능 나이는 만 나이인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아닙니다. 청소년보호법상 주류·담배 구매 가능 나이는 연 나이(현재 연도 − 출생 연도) 기준입니다. 만 19세가 되는 해의 1월 1일부터 생일과 관계없이 구매할 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "윤년 2월 29일생의 만 나이는 평년에 언제 올라가나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "민법상 기간 만료 규정에 따라 평년(2월이 28일까지인 해)에는 2월 28일 자정이 지난 3월 1일부터 만 나이가 1세 올라갑니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "빠른 년생(1~2월생)은 만 나이를 어떻게 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "법적 만 나이는 출생 연도와 생일 기준으로만 계산합니다. 빠른 년생이더라도 전년도 출생자와 같은 나이가 아니며, 본인의 실제 생년월일을 입력하면 됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "입력한 생년월일이 서버에 저장되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "저장되지 않습니다. 모든 계산은 사용자의 브라우저 내부에서만 처리되며, '목록에 저장' 기능도 현재 기기의 로컬 저장소(localStorage)에만 보관됩니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1F4F8;
+      --surface-hover: #F8FAFC;
+      --saved-hover: #E9EEF5;
+      --tabs-bg: #E9EEF4;
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --border: #E2E6EC;
+      --border-strong: #CBD3DE;
+      --border-hover: #94A3B8;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-text: #1D4ED8;
+      --accent-soft: #EFF6FF;
+      --accent-soft-hover: #DBEAFE;
+      --accent-border: #BFDBFE;
+      --accent-ring: rgba(29, 78, 216, 0.14);
+      --positive: #0F766E;
+      --warning: #B45309;
+      --danger: #B91C1C;
+      --toast-bg: #0F172A;
+      --toast-text: #FFFFFF;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+      --max-w: 1120px;
+      --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0B0F17;
+      --surface: #131A26;
+      --surface-subtle: #1A2332;
+      --surface-hover: #182130;
+      --saved-hover: #222D40;
+      --tabs-bg: #1A2332;
+      --header-bg: rgba(11, 15, 23, 0.88);
+      --border: #243044;
+      --border-strong: #33435B;
+      --border-hover: #4C607E;
+      --text: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent: #2563EB;
+      --accent-hover: #3B82F6;
+      --accent-text: #60A5FA;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-soft-hover: rgba(59, 130, 246, 0.25);
+      --accent-border: rgba(96, 165, 250, 0.42);
+      --accent-ring: rgba(96, 165, 250, 0.22);
+      --positive: #2DD4BF;
+      --warning: #FBBF24;
+      --danger: #F87171;
+      --toast-bg: #F1F5F9;
+      --toast-text: #0F172A;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 28px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      letter-spacing: -0.015em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Top Navigation (3-zone contract) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      height: 60px;
+    }
+
+    .brand {
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .top-nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .top-nav a:hover {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 36px;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .theme-toggle:hover {
+      background-color: var(--surface-subtle);
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .theme-icon-sun { display: none; }
+    .theme-icon-moon { display: block; }
+    html[data-theme="dark"] .theme-icon-sun { display: block; }
+    html[data-theme="dark"] .theme-icon-moon { display: none; }
+
+    .header-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      background-color: var(--accent);
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 36px;
+      transition: background-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .header-action:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .header-action:active {
+      transform: translateY(1px);
+    }
+
+    /* Main Layout */
+    main {
+      padding: 40px 0 72px;
+    }
+
+    /* Hero Intro */
+    .hero-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      margin: 10px 0 0;
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 58ch;
+      line-height: 1.55;
+    }
+
+    .hero-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding-bottom: 4px;
+    }
+
+    /* AdSense Ready Container (auto-hides when empty or unfilled) */
+    .ad-slot {
+      width: 100%;
+      margin: 28px 0;
+      text-align: center;
+    }
+
+    .ad-slot:empty {
+      display: none;
+    }
+
+    ins.adsbygoogle[data-ad-status="unfilled"] {
+      display: none !important;
+    }
+
+    /* Calculator Two-Column Workspace */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-title {
+      margin: 0 0 6px;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .panel-desc {
+      margin: 0 0 22px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .field-group {
+      margin-bottom: 20px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .dob-inputs {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr 0.9fr;
+      gap: 10px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap input {
+      width: 100%;
+      height: 48px;
+      padding: 0 34px 0 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 1rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-wrap input:hover {
+      border-color: var(--border-hover);
+    }
+
+    .input-wrap input:focus {
+      outline: none;
+      border-color: var(--accent-text);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+
+    .input-wrap input.is-invalid {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.1);
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .quick-date-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .seg-btn {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .seg-btn.is-active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--accent-border);
+      font-weight: 600;
+    }
+
+    .date-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 0.95rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .date-input:focus {
+      outline: none;
+      border-color: var(--accent-text);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+
+    .fast-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .fast-input:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--accent-text);
+    }
+
+    .error-msg {
+      margin: 8px 0 0;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--danger);
+      min-height: 1.3em;
+    }
+
+    .form-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      height: 48px;
+      padding: 0 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: var(--accent);
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      height: 48px;
+      padding: 0 18px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    /* Result Panel */
+    .result-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .result-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .result-kicker {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .result-age-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .result-age-prefix {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .result-age-value {
+      font-size: clamp(2.8rem, 5vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--accent-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-age-unit {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .result-subline {
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .result-subline .sep {
+      margin: 0 6px;
+      color: var(--border-strong);
+    }
+
+    .birthday-status {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--positive);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .birthday-status.is-before {
+      color: var(--warning);
+    }
+
+    .birthday-status.is-today {
+      color: var(--accent-text);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      margin: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-cell {
+      padding: 16px 12px 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .metric-cell:nth-last-child(-n+3) {
+      border-bottom: none;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .result-note-box {
+      margin: 0 0 18px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .result-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-outline-sm:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-hover);
+    }
+
+    .btn-outline-sm.is-primary {
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .btn-outline-sm.is-primary:hover {
+      background: var(--accent-soft-hover);
+    }
+
+    /* Saved List (localStorage) */
+    .saved-section {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 28px;
+    }
+
+    .saved-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .saved-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .saved-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .saved-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .saved-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface-subtle);
+      border-radius: var(--radius-sm);
+      transition: background-color 0.15s ease;
+    }
+
+    .saved-item:hover {
+      background: var(--saved-hover);
+    }
+
+    .saved-item-main {
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .saved-item-name {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .saved-item-meta {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .saved-del {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .saved-del:hover {
+      color: var(--danger);
+      background: rgba(185, 28, 28, 0.08);
+    }
+
+    .save-modal-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .save-modal-inline[hidden] {
+      display: none;
+    }
+
+    .save-name-input {
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      width: 190px;
+      background: var(--surface);
+    }
+
+    /* Section Headings */
+    .section {
+      margin-top: 56px;
+      scroll-margin-top: 76px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .section-desc {
+      margin: 6px 0 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Age Reference Table Controls */
+    .table-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .filter-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--tabs-bg);
+      border-radius: var(--radius-sm);
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--text);
+    }
+
+    .filter-tab.is-active {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .table-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .table-search {
+      height: 36px;
+      width: 170px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.9rem;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 13px 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-hover);
+    }
+
+    tbody tr.is-highlighted {
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    tbody tr.is-highlighted td:first-child {
+      color: var(--accent-text);
+    }
+
+    .table-scroll-box {
+      max-height: 440px;
+      overflow-y: auto;
+    }
+
+    .table-scroll-box thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    /* Guide / Comparison Section */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .guide-card-num {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-text);
+      margin-bottom: 6px;
+    }
+
+    .guide-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .guide-formula {
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .guide-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 24px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.14s ease;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary:hover {
+      background: var(--surface-hover);
+    }
+
+    .faq-icon {
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+      color: var(--accent-text);
+    }
+
+    .faq-body {
+      padding: 0 24px 20px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.68;
+      max-width: 78ch;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links button,
+    .footer-links a {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .footer-links button:hover,
+    .footer-links a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    /* Modal (Privacy Policy / About) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      width: 32px;
+      height: 32px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .modal-body {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .modal-body h3 {
+      margin: 16px 0 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Toast Feedback */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 90;
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .top-nav {
+        display: none;
+      }
+
+      .panel {
+        padding: 20px;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .metric-cell:nth-last-child(-n+3) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .metric-cell:nth-last-child(-n+2) {
+        border-bottom: none;
+      }
+
+      .saved-section {
+        padding: 18px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">만나이계산기</a>
+      <nav class="top-nav" aria-label="주요 메뉴">
+        <a href="#calculator">계산기</a>
+        <a href="#age-table">연도별 나이표</a>
+        <a href="#age-guide">나이 기준</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="btnThemeToggle" aria-label="화면 테마 전환" aria-pressed="false">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span id="themeToggleLabel">다크모드</span>
+        </button>
+        <button type="button" class="header-action" id="btnShareTop">링크 공유</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <!-- Hero Intro -->
+      <section class="hero-head" aria-labelledby="page-title">
+        <div>
+          <h1 id="page-title" class="hero-title">만 나이 계산기</h1>
+          <p class="hero-subtitle">양력 생년월일과 기준일을 입력하면 만 나이, 연 나이, 세는 나이, 12지신 띠, 별자리, 다음 생일 D-day까지 한 번에 계산합니다.</p>
+        </div>
+        <div class="hero-meta tabular" id="todayMeta">기준일 불러오는 중…</div>
+      </section>
+
+      <!--
+        [상단 광고 위치] AdSense 수동 광고 사용 시 아래 주석을 해제하고 본인 ID를 입력하세요.
+        자동 광고(Auto ads) 사용 시에는 이 영역을 비워두면 됩니다.
+        <div class="ad-slot">
+          <ins class="adsbygoogle"
+               style="display:block;width:100%"
+               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+               data-ad-slot="1111111111"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+      -->
+
+      <!-- Calculator Workspace -->
+      <section id="calculator" class="calc-grid" aria-label="만 나이 계산 입력 및 결과">
+        <!-- Input Panel -->
+        <div class="panel">
+          <h2 class="panel-title">생년월일 입력</h2>
+          <p class="panel-desc">모든 계산은 브라우저 안에서만 이루어지며 서버로 전송되지 않습니다.</p>
+
+          <form id="ageForm" novalidate>
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="birthYear" class="field-label">출생일 (양력)</label>
+                <span class="field-note">예: 1995 / 05 / 15</span>
+              </div>
+              <div class="dob-inputs">
+                <div class="input-wrap">
+                  <input type="text" id="birthYear" name="birthYear" inputmode="numeric" maxlength="4" placeholder="1995" autocomplete="bday-year" aria-label="출생 연도 4자리" />
+                  <span class="input-suffix">년</span>
+                </div>
+                <div class="input-wrap">
+                  <input type="text" id="birthMonth" name="birthMonth" inputmode="numeric" maxlength="2" placeholder="05" autocomplete="bday-month" aria-label="출생 월" />
+                  <span class="input-suffix">월</span>
+                </div>
+                <div class="input-wrap">
+                  <input type="text" id="birthDay" name="birthDay" inputmode="numeric" maxlength="2" placeholder="15" autocomplete="bday-day" aria-label="출생 일" />
+                  <span class="input-suffix">일</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="fastDob" class="field-label">빠른 8자리 입력</label>
+                <span class="field-note">숫자만 연속 입력 가능</span>
+              </div>
+              <input type="text" id="fastDob" class="fast-input" inputmode="numeric" maxlength="8" placeholder="예: 19950515 입력 시 자동 분리" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="refDate" class="field-label">계산 기준일</label>
+                <span class="field-note">기본값: 오늘</span>
+              </div>
+              <input type="date" id="refDate" class="date-input" />
+              <div class="quick-date-row" role="group" aria-label="기준일 빠른 선택">
+                <button type="button" class="seg-btn is-active" data-ref-preset="today">오늘</button>
+                <button type="button" class="seg-btn" data-ref-preset="yearEnd">올해 12월 31일</button>
+                <button type="button" class="seg-btn" data-ref-preset="nextYearStart">내년 1월 1일</button>
+              </div>
+            </div>
+
+            <p id="formError" class="error-msg" role="alert" aria-live="polite"></p>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">만 나이 계산하기</button>
+              <button type="button" id="btnReset" class="btn-secondary">초기화</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Result Panel -->
+        <div class="panel result-panel" aria-live="polite">
+          <div>
+            <div class="result-top">
+              <div>
+                <div class="result-kicker" id="resultKicker">예시 계산 결과 · 본인 생년월일을 입력하세요</div>
+                <div class="result-age-line">
+                  <span class="result-age-prefix">만</span>
+                  <span class="result-age-value" id="resManAge">—</span>
+                  <span class="result-age-unit">세</span>
+                </div>
+                <p class="result-subline tabular" id="resExactSub">—</p>
+              </div>
+              <div class="birthday-status" id="resBdayStatus">—</div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-cell">
+                <div class="metric-label">연 나이</div>
+                <div class="metric-value" id="resYearAge">—</div>
+                <div class="metric-note">병역·주류 기준</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-label">세는 나이</div>
+                <div class="metric-value" id="resKoreanAge">—</div>
+                <div class="metric-note">참고용 한국식</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-label">다음 생일까지</div>
+                <div class="metric-value" id="resNextBdayDday">—</div>
+                <div class="metric-note" id="resNextBdayDate">—</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-label">12지신 띠</div>
+                <div class="metric-value" id="resZodiacAnimal">—</div>
+                <div class="metric-note" id="resGanji">—</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-label">별자리</div>
+                <div class="metric-value" id="resStarSign">—</div>
+                <div class="metric-note" id="resBirthWeekday">—</div>
+              </div>
+              <div class="metric-cell">
+                <div class="metric-label">살아온 날짜</div>
+                <div class="metric-value" id="resDaysLived">—</div>
+                <div class="metric-note">출생일 포함 계산</div>
+              </div>
+            </div>
+
+            <p class="result-note-box" id="resLegalNote">만 나이 통일법에 따라 법령·계약·공문서에서 별도 규정이 없는 한 위 만 나이를 기준으로 사용합니다.</p>
+          </div>
+
+          <div>
+            <div class="result-actions">
+              <button type="button" class="btn-outline-sm is-primary" id="btnCopyResult">결과 텍스트 복사</button>
+              <button type="button" class="btn-outline-sm" id="btnToggleSave">목록에 저장</button>
+            </div>
+            <div class="save-modal-inline" id="saveInlineForm" hidden>
+              <label for="saveLabelInput" class="sr-only">저장할 이름</label>
+              <input type="text" id="saveLabelInput" class="save-name-input" maxlength="20" placeholder="예: 나, 엄마, 친구 민수" />
+              <button type="button" class="btn-outline-sm is-primary" id="btnConfirmSave">저장</button>
+              <button type="button" class="btn-outline-sm" id="btnCancelSave">취소</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Saved Ages List -->
+      <section class="saved-section" id="savedSection" hidden aria-label="저장된 생년월일 목록">
+        <div class="saved-header">
+          <h2 class="saved-title">저장한 나이 목록</h2>
+          <span class="saved-hint">현재 기기에만 최대 8명까지 보관 · 클릭하면 바로 불러옵니다</span>
+        </div>
+        <ul class="saved-list" id="savedList"></ul>
+      </section>
+
+      <!--
+        [중단 광고 위치 · 계산 결과 하단] 수동 광고 사용 시 주석을 해제하세요.
+        <div class="ad-slot">
+          <ins class="adsbygoogle"
+               style="display:block;width:100%"
+               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+               data-ad-slot="2222222222"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+      -->
+
+      <!-- Birth Year Reference Table -->
+      <section id="age-table" class="section" aria-labelledby="table-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="table-heading" class="section-title">출생연도별 만 나이 조견표</h2>
+            <p class="section-desc" id="tableSubDesc">기준 연도별 생일 전·후 만 나이와 연 나이, 세는 나이를 한눈에 비교해 보세요.</p>
+          </div>
+        </div>
+
+        <div class="table-controls">
+          <div class="filter-tabs" role="tablist" aria-label="연령대 필터">
+            <button type="button" class="filter-tab is-active" data-age-filter="all" role="tab" aria-selected="true">전체</button>
+            <button type="button" class="filter-tab" data-age-filter="0-19" role="tab" aria-selected="false">10대 이하</button>
+            <button type="button" class="filter-tab" data-age-filter="20-39" role="tab" aria-selected="false">20·30대</button>
+            <button type="button" class="filter-tab" data-age-filter="40-59" role="tab" aria-selected="false">40·50대</button>
+            <button type="button" class="filter-tab" data-age-filter="60-120" role="tab" aria-selected="false">60대 이상</button>
+          </div>
+          <div class="table-search-wrap">
+            <label for="yearSearch" class="sr-only">출생연도 검색</label>
+            <input type="text" id="yearSearch" class="table-search" inputmode="numeric" maxlength="4" placeholder="출생연도 검색 (예: 1990)" />
+          </div>
+        </div>
+
+        <div class="table-wrap table-scroll-box">
+          <table>
+            <thead>
+              <tr>
+                <th>출생연도</th>
+                <th>띠 (간지)</th>
+                <th>만 나이 (생일 전)</th>
+                <th>만 나이 (생일 후)</th>
+                <th>연 나이</th>
+                <th>세는 나이</th>
+              </tr>
+            </thead>
+            <tbody id="ageTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Age Calculation Guide -->
+      <section id="age-guide" class="section" aria-labelledby="guide-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="guide-heading" class="section-title">만 나이 · 연 나이 · 세는 나이 계산 기준</h2>
+            <p class="section-desc">2023년 6월 28일 「만 나이 통일법」 시행 이후에도 일부 제도는 연 나이를 유지합니다.</p>
+          </div>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <div class="guide-card-num">01. 기본 원칙</div>
+            <h3>만 나이</h3>
+            <p class="guide-formula">기준연도 − 출생연도 (−1)</p>
+            <p>태어난 날을 0세로 시작해 생일이 지날 때마다 1세씩 더합니다. 생일이 아직 지나지 않았다면 1을 뺍니다. 민법·행정기본법·계약서·의료 기록의 표준입니다.</p>
+          </article>
+          <article class="guide-card">
+            <div class="guide-card-num">02. 일부 법령 예외</div>
+            <h3>연 나이</h3>
+            <p class="guide-formula">기준연도 − 출생연도</p>
+            <p>생일과 관계없이 현재 연도에서 출생 연도를 뺀 값입니다. 병역 의무(병역법), 주류·담배 구매(청소년보호법), 일부 공무원 시험 응시 기준에 적용됩니다.</p>
+          </article>
+          <article class="guide-card">
+            <div class="guide-card-num">03. 참고용 표기</div>
+            <h3>세는 나이 (한국식)</h3>
+            <p class="guide-formula">기준연도 − 출생연도 + 1</p>
+            <p>출생한 해를 1세로 시작해 매년 1월 1일마다 한 살씩 더하는 전통 방식입니다. 현재 법적·행정적 효력은 없으며 일상 대화의 참고용으로만 쓰입니다.</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>적용 나이 기준</th>
+                <th>설명</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>일반 행정 · 계약 · 민원</td>
+                <td>만 나이</td>
+                <td>별도 법령 규정이 없는 한 모든 공식 문서와 나이 표기</td>
+              </tr>
+              <tr>
+                <td>술 · 담배 구매 (청소년보호법)</td>
+                <td>연 나이 19세 이상</td>
+                <td>만 19세가 되는 해의 1월 1일부터 생일 무관 구매 가능</td>
+              </tr>
+              <tr>
+                <td>병역 의무 (병역법)</td>
+                <td>연 나이 기준</td>
+                <td>19세가 되는 해에 병역판정검사 대상자로 분류</td>
+              </tr>
+              <tr>
+                <td>초등학교 입학 (초·중등교육법)</td>
+                <td>만 6세가 된 날이 속하는 해의 다음 해 3월 1일</td>
+                <td>1월 1일~12월 31일 출생자가 같은 학년으로 동시 입학</td>
+              </tr>
+              <tr>
+                <td>국민연금 · 정년 · 경로우대</td>
+                <td>만 나이</td>
+                <td>출생월·생일 기준 정확한 만 나이 도달 시점부터 적용</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="section" aria-labelledby="faq-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="faq-heading" class="section-title">자주 묻는 질문</h2>
+            <p class="section-desc">만 나이 계산과 관련해 가장 많이 찾는 내용을 정리했습니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>만 나이 통일법 이후 일상에서 무엇이 달라졌나요?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              2023년 6월 28일부터 시행된 행정기본법 및 민법 개정안에 따라 법령·계약·공문서 등에서 별도 나이 기준을 명시하지 않으면 모두 만 나이로 해석합니다. 덕분에 이전처럼 세는 나이와 만 나이를 혼동해 생기는 분쟁과 행정 혼선이 크게 줄었습니다.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>빠른 년생(1~2월 출생)은 만 나이가 어떻게 계산되나요?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              법적 만 나이는 출생 연도와 월일만 기준으로 계산합니다. 과거 학제 때문에 묶였던 '빠른 년생' 개념은 법적 나이에 적용되지 않으므로 본인의 실제 생년월일을 그대로 입력하시면 됩니다.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>윤년(2월 29일)에 태어난 사람의 만 나이는 언제 올라가나요?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              대한민국 민법 제158조 및 제161조의 기간 계산 원칙에 따라, 2월 29일이 없는 평년에는 2월 28일 자정이 지난 시점인 3월 1일부터 만 나이가 1세 올라갑니다. 본 계산기는 이 기준을 정확하게 반영합니다.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>술과 담배를 살 수 있는 성인 기준은 만 나이인가요?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              아닙니다. 청소년보호법은 여전히 연 나이 기준을 유지합니다. 따라서 생일이 지나지 않았더라도 연 나이로 19세가 되는 해(현재 연도 − 출생 연도 = 19)의 1월 1일부터 구매할 수 있습니다.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>띠 계산 시 1~2월생(입춘 전 출생)은 어떻게 보나요?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              본 계산기의 12지신 띠는 일반적으로 많이 쓰이는 양력 출생연도 기준입니다. 전통 명리학이나 사주 기준에서는 보통 입춘(양력 2월 4일경) 이전 출생자를 전년도 띠로 보기도 하므로 용도에 맞게 참고해 주세요.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>입력한 생년월일이나 저장한 목록이 외부 서버로 전송되나요?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              전송되지 않습니다. 모든 계산 로직은 사용자의 기기(웹 브라우저) 안에서만 실행되며, '목록에 저장' 기능 역시 브라우저의 로컬 저장소(localStorage)에만 보관됩니다.
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!--
+        [하단 광고 위치] 수동 광고 사용 시 주석을 해제하세요.
+        <div class="ad-slot">
+          <ins class="adsbygoogle"
+               style="display:block;width:100%"
+               data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+               data-ad-slot="3333333333"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+      -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="footerYear">2026</span> 만나이계산기 · 양력 생년월일 기준 참고용 계산 도구</div>
+      <div class="footer-links">
+        <a href="#calculator">계산기</a>
+        <a href="#age-table">연도별 나이표</a>
+        <button type="button" id="btnOpenPrivacy">개인정보처리방침</button>
+        <button type="button" id="btnOpenAbout">서비스 안내</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy / About Modal -->
+  <div class="modal-backdrop" id="infoModal" hidden role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="infoModalTitle">개인정보처리방침</h2>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-body" id="infoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'man_nai_saved_profiles_v1';
+      var MAX_SAVED = 8;
+      var WEEKDAYS = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+      var ANIMALS = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
+      var STEMS = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
+      var BRANCHES = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+
+      var isSampleState = true;
+      var activeFilter = 'all';
+      var lastComputed = null;
+      var toastTimer = null;
+
+      // DOM elements
+      var elYear = document.getElementById('birthYear');
+      var elMonth = document.getElementById('birthMonth');
+      var elDay = document.getElementById('birthDay');
+      var elFastDob = document.getElementById('fastDob');
+      var elRefDate = document.getElementById('refDate');
+      var elForm = document.getElementById('ageForm');
+      var elError = document.getElementById('formError');
+      var elTodayMeta = document.getElementById('todayMeta');
+      var elFooterYear = document.getElementById('footerYear');
+
+      var elResKicker = document.getElementById('resultKicker');
+      var elResManAge = document.getElementById('resManAge');
+      var elResExactSub = document.getElementById('resExactSub');
+      var elResBdayStatus = document.getElementById('resBdayStatus');
+      var elResYearAge = document.getElementById('resYearAge');
+      var elResKoreanAge = document.getElementById('resKoreanAge');
+      var elResNextBdayDday = document.getElementById('resNextBdayDday');
+      var elResNextBdayDate = document.getElementById('resNextBdayDate');
+      var elResZodiacAnimal = document.getElementById('resZodiacAnimal');
+      var elResGanji = document.getElementById('resGanji');
+      var elResStarSign = document.getElementById('resStarSign');
+      var elResBirthWeekday = document.getElementById('resBirthWeekday');
+      var elResDaysLived = document.getElementById('resDaysLived');
+      var elResLegalNote = document.getElementById('resLegalNote');
+
+      var elTableBody = document.getElementById('ageTableBody');
+      var elTableSubDesc = document.getElementById('tableSubDesc');
+      var elYearSearch = document.getElementById('yearSearch');
+
+      var elSavedSection = document.getElementById('savedSection');
+      var elSavedList = document.getElementById('savedList');
+      var elSaveInlineForm = document.getElementById('saveInlineForm');
+      var elSaveLabelInput = document.getElementById('saveLabelInput');
+
+      var elInfoModal = document.getElementById('infoModal');
+      var elInfoModalTitle = document.getElementById('infoModalTitle');
+      var elInfoModalBody = document.getElementById('infoModalBody');
+      var elToast = document.getElementById('toast');
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function formatDateISO(y, m, d) {
+        return y + '-' + pad2(m) + '-' + pad2(d);
+      }
+
+      function getTodayParts() {
+        var now = new Date();
+        return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+      }
+
+      function parseISODate(str) {
+        if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+        var p = str.split('-');
+        return { y: parseInt(p[0], 10), m: parseInt(p[1], 10), d: parseInt(p[2], 10) };
+      }
+
+      function isLeapYear(y) {
+        return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0);
+      }
+
+      function isValidDate(y, m, d) {
+        if (!Number.isInteger(y) || !Number.isInteger(m) || !Number.isInteger(d)) return false;
+        if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+        var dt = new Date(Date.UTC(y, m - 1, d));
+        return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+      }
+
+      function toUTC(y, m, d) {
+        return Date.UTC(y, m - 1, d);
+      }
+
+      function diffDaysUTC(a, b) {
+        return Math.round((b - a) / 86400000);
+      }
+
+      function mod(n, m) {
+        return ((n % m) + m) % m;
+      }
+
+      function getZodiacAnimal(y) {
+        var idx = mod(y - 4, 12);
+        var stem = STEMS[mod(y - 4, 10)];
+        var branch = BRANCHES[idx];
+        return { animal: ANIMALS[idx] + '띠', ganji: stem + branch + '년' };
+      }
+
+      function getStarSign(m, d) {
+        var md = m * 100 + d;
+        if (md >= 120 && md <= 218) return '물병자리';
+        if (md >= 219 && md <= 320) return '물고기자리';
+        if (md >= 321 && md <= 419) return '양자리';
+        if (md >= 420 && md <= 520) return '황소자리';
+        if (md >= 521 && md <= 621) return '쌍둥이자리';
+        if (md >= 622 && md <= 722) return '게자리';
+        if (md >= 723 && md <= 822) return '사자자리';
+        if (md >= 823 && md <= 922) return '처녀자리';
+        if (md >= 923 && md <= 1023) return '천칭자리';
+        if (md >= 1024 && md <= 1122) return '전갈자리';
+        if (md >= 1123 && md <= 1221) return '사수자리';
+        return '염소자리';
+      }
+
+      // 법적 만 나이 상승 기준 생일 (평년 2월 29일생은 3월 1일)
+      function getLegalBirthdayInYear(targetYear, birthM, birthD) {
+        if (birthM === 2 && birthD === 29 && !isLeapYear(targetYear)) {
+          return { y: targetYear, m: 3, d: 1 };
+        }
+        return { y: targetYear, m: birthM, d: birthD };
+      }
+
+      function calculateExactYMD(birth, ref) {
+        var years = ref.y - birth.y;
+        var months = ref.m - birth.m;
+        var days = ref.d - birth.d;
+
+        if (days < 0) {
+          months -= 1;
+          var prevMonthDays = new Date(Date.UTC(ref.y, ref.m - 1, 0)).getUTCDate();
+          days += prevMonthDays;
+        }
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+        return { years: years, months: months, days: days };
+      }
+
+      function computeAge(birth, ref) {
+        var birthUTC = toUTC(birth.y, birth.m, birth.d);
+        var refUTC = toUTC(ref.y, ref.m, ref.d);
+        if (birthUTC > refUTC) {
+          return { error: '출생일이 계산 기준일보다 늦습니다. 날짜를 확인해 주세요.' };
+        }
+
+        var legalThisYear = getLegalBirthdayInYear(ref.y, birth.m, birth.d);
+        var legalThisUTC = toUTC(legalThisYear.y, legalThisYear.m, legalThisYear.d);
+        var manAge = ref.y - birth.y - (refUTC < legalThisUTC ? 1 : 0);
+
+        var birthdayState = 'after';
+        if (refUTC === legalThisUTC) {
+          birthdayState = 'today';
+        } else if (refUTC < legalThisUTC) {
+          birthdayState = 'before';
+        }
+
+        var nextBday;
+        if (refUTC < legalThisUTC) {
+          nextBday = legalThisYear;
+        } else {
+          nextBday = getLegalBirthdayInYear(ref.y + 1, birth.m, birth.d);
+        }
+        var nextBdayUTC = toUTC(nextBday.y, nextBday.m, nextBday.d);
+        var daysUntilBday = diffDaysUTC(refUTC, nextBdayUTC);
+
+        var exact = calculateExactYMD(birth, ref);
+        var daysLived = diffDaysUTC(birthUTC, refUTC) + 1;
+        var birthWeekday = WEEKDAYS[new Date(birthUTC).getUTCDay()];
+        var nextBdayWeekday = WEEKDAYS[new Date(nextBdayUTC).getUTCDay()];
+        var zodiac = getZodiacAnimal(birth.y);
+
+        return {
+          birth: birth,
+          ref: ref,
+          manAge: manAge,
+          exact: exact,
+          yearAge: ref.y - birth.y,
+          koreanAge: ref.y - birth.y + 1,
+          birthdayState: birthdayState,
+          daysUntilBday: daysUntilBday,
+          nextBday: nextBday,
+          nextBdayWeekday: nextBdayWeekday,
+          daysLived: daysLived,
+          birthWeekday: birthWeekday,
+          zodiac: zodiac,
+          starSign: getStarSign(birth.m, birth.d),
+          isLeapBirth: birth.m === 2 && birth.d === 29
+        };
+      }
+
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          elToast.classList.remove('is-show');
+        }, 2400);
+      }
+
+      function clearFieldErrorStyles() {
+        elYear.classList.remove('is-invalid');
+        elMonth.classList.remove('is-invalid');
+        elDay.classList.remove('is-invalid');
+        elError.textContent = '';
+      }
+
+      function renderResult(result) {
+        lastComputed = result;
+        var birthStr = result.birth.y + '년 ' + result.birth.m + '월 ' + result.birth.d + '일';
+        var refStr = result.ref.y + '년 ' + result.ref.m + '월 ' + result.ref.d + '일';
+
+        elResKicker.textContent = isSampleState
+          ? '예시 결과 (' + birthStr + '생) · 본인 생년월일을 입력하세요'
+          : birthStr + '생 · ' + refStr + ' 기준';
+
+        elResManAge.textContent = result.manAge;
+        elResExactSub.innerHTML =
+          '만 ' + result.exact.years + '세 ' + result.exact.months + '개월 ' + result.exact.days + '일' +
+          '<span class="sep" aria-hidden="true">·</span>' +
+          result.birth.y + '.' + pad2(result.birth.m) + '.' + pad2(result.birth.d) + ' 출생';
+
+        elResBdayStatus.classList.remove('is-before', 'is-today');
+        if (result.birthdayState === 'today') {
+          elResBdayStatus.textContent = '오늘 생일';
+          elResBdayStatus.classList.add('is-today');
+        } else if (result.birthdayState === 'before') {
+          elResBdayStatus.textContent = '생일 전';
+          elResBdayStatus.classList.add('is-before');
+        } else {
+          elResBdayStatus.textContent = '생일 지남';
+        }
+
+        elResYearAge.textContent = result.yearAge + '세';
+        elResKoreanAge.textContent = result.koreanAge + '세';
+        elResNextBdayDday.textContent = result.birthdayState === 'today' ? 'D-DAY' : 'D-' + result.daysUntilBday;
+        elResNextBdayDate.textContent =
+          result.nextBday.y + '.' + pad2(result.nextBday.m) + '.' + pad2(result.nextBday.d) + ' (' + result.nextBdayWeekday.replace('요일', '') + ')';
+
+        elResZodiacAnimal.textContent = result.zodiac.animal;
+        elResGanji.textContent = result.zodiac.ganji + ' (양력 기준)';
+        elResStarSign.textContent = result.starSign;
+        elResBirthWeekday.textContent = result.birthWeekday + ' 출생';
+        elResDaysLived.textContent = result.daysLived.toLocaleString('ko-KR') + '일';
+
+        if (result.isLeapBirth) {
+          elResLegalNote.textContent = '윤년 2월 29일 출생자입니다. 민법상 평년에는 2월 28일 자정이 지난 3월 1일부터 만 나이가 1세 올라가며, 위 결과에도 이 기준이 반영되어 있습니다.';
+        } else if (result.yearAge >= 19 && result.manAge === 18) {
+          elResLegalNote.textContent = '법적 만 나이는 18세(생일 전)이지만, 연 나이는 19세이므로 청소년보호법상 주류·담배 구매 가능 연령에 해당합니다.';
+        } else {
+          elResLegalNote.textContent = '만 나이 통일법에 따라 법령·계약·공문서에서 별도 규정이 없는 한 위 만 나이를 기준으로 사용합니다.';
+        }
+
+        renderAgeTable(result.ref.y, result.birth.y);
+      }
+
+      function runCalculation(userInitiated) {
+        clearFieldErrorStyles();
+
+        var yStr = elYear.value.trim();
+        var mStr = elMonth.value.trim();
+        var dStr = elDay.value.trim();
+
+        if (!yStr || !mStr || !dStr) {
+          if (userInitiated) {
+            elError.textContent = '출생 연도, 월, 일을 모두 입력해 주세요.';
+            if (!yStr) elYear.classList.add('is-invalid');
+            else if (!mStr) elMonth.classList.add('is-invalid');
+            else elDay.classList.add('is-invalid');
+          }
+          return false;
+        }
+
+        var y = parseInt(yStr, 10);
+        var m = parseInt(mStr, 10);
+        var d = parseInt(dStr, 10);
+
+        if (!isValidDate(y, m, d)) {
+          elError.textContent = '올바른 양력 생년월일을 입력해 주세요. (1900~2100년)';
+          elYear.classList.add('is-invalid');
+          elMonth.classList.add('is-invalid');
+          elDay.classList.add('is-invalid');
+          return false;
+        }
+
+        var ref = parseISODate(elRefDate.value) || getTodayParts();
+        var res = computeAge({ y: y, m: m, d: d }, ref);
+        if (res.error) {
+          elError.textContent = res.error;
+          return false;
+        }
+
+        if (userInitiated) {
+          isSampleState = false;
+        }
+        renderResult(res);
+        return true;
+      }
+
+      function renderAgeTable(refYear, highlightYear) {
+        elTableSubDesc.textContent =
+          refYear + '년 기준 출생연도별 생일 전·후 만 나이와 연 나이, 세는 나이를 비교합니다.';
+
+        var query = elYearSearch.value.trim();
+        var rowsHtml = '';
+        var minYear = refYear - 90;
+
+        for (var y = refYear; y >= minYear; y--) {
+          var yearAge = refYear - y;
+          if (activeFilter !== 'all') {
+            var parts = activeFilter.split('-');
+            var lo = parseInt(parts[0], 10);
+            var hi = parseInt(parts[1], 10);
+            if (yearAge < lo || yearAge > hi) continue;
+          }
+          if (query && String(y).indexOf(query) === -1) continue;
+
+          var manBefore = yearAge === 0 ? '0세' : (yearAge - 1) + '세';
+          var manAfter = yearAge + '세';
+          var koreanAge = (yearAge + 1) + '세';
+          var zodiac = getZodiacAnimal(y);
+          var isHi = highlightYear === y;
+
+          rowsHtml +=
+            '<tr' + (isHi ? ' class="is-highlighted"' : '') + '>' +
+            '<td>' + y + '년생</td>' +
+            '<td>' + zodiac.animal + ' (' + zodiac.ganji.replace('년', '') + ')</td>' +
+            '<td>만 ' + manBefore + '</td>' +
+            '<td>만 ' + manAfter + '</td>' +
+            '<td>' + yearAge + '세</td>' +
+            '<td>' + koreanAge + '</td>' +
+            '</tr>';
+        }
+
+        if (!rowsHtml) {
+          rowsHtml =
+            '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:28px;">조건에 맞는 출생연도가 없습니다.</td></tr>';
+        }
+        elTableBody.innerHTML = rowsHtml;
+      }
+
+      // localStorage Saved Profiles
+      function loadSavedProfiles() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_e) {
+          return [];
+        }
+      }
+
+      function saveProfiles(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (_e) {
+          // ignore storage quota errors
+        }
+      }
+
+      function renderSavedProfiles() {
+        var list = loadSavedProfiles();
+        if (!list.length) {
+          elSavedSection.hidden = true;
+          elSavedList.innerHTML = '';
+          return;
+        }
+        elSavedSection.hidden = false;
+        var ref = parseISODate(elRefDate.value) || getTodayParts();
+        elSavedList.innerHTML = '';
+
+        list.forEach(function (item, idx) {
+          var res = computeAge({ y: item.y, m: item.m, d: item.d }, ref);
+          var ageText = res.error ? '기준일 이전' : '만 ' + res.manAge + '세';
+
+          var li = document.createElement('li');
+          li.className = 'saved-item';
+
+          var mainBtn = document.createElement('button');
+          mainBtn.type = 'button';
+          mainBtn.className = 'saved-item-main';
+          mainBtn.addEventListener('click', function () {
+            elYear.value = String(item.y);
+            elMonth.value = pad2(item.m);
+            elDay.value = pad2(item.d);
+            elFastDob.value = String(item.y) + pad2(item.m) + pad2(item.d);
+            isSampleState = false;
+            runCalculation(true);
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+
+          var nameSpan = document.createElement('span');
+          nameSpan.className = 'saved-item-name';
+          nameSpan.textContent = item.label;
+
+          var metaSpan = document.createElement('span');
+          metaSpan.className = 'saved-item-meta';
+          metaSpan.textContent = item.y + '.' + pad2(item.m) + '.' + pad2(item.d) + ' · ' + ageText;
+
+          mainBtn.appendChild(nameSpan);
+          mainBtn.appendChild(metaSpan);
+
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'saved-del';
+          delBtn.setAttribute('aria-label', item.label + ' 삭제');
+          delBtn.textContent = '삭제';
+          delBtn.addEventListener('click', function () {
+            var next = loadSavedProfiles().filter(function (_v, i) { return i !== idx; });
+            saveProfiles(next);
+            renderSavedProfiles();
+            showToast('저장 목록에서 삭제했습니다.');
+          });
+
+          li.appendChild(mainBtn);
+          li.appendChild(delBtn);
+          elSavedList.appendChild(li);
+        });
+      }
+
+      // Clipboard helper
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (_e) {
+          showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Update active preset state
+      function syncPresetButtons(selectedDateStr) {
+        var today = getTodayParts();
+        var todayStr = formatDateISO(today.y, today.m, today.d);
+        var yearEndStr = formatDateISO(today.y, 12, 31);
+        var nextStartStr = formatDateISO(today.y + 1, 1, 1);
+
+        document.querySelectorAll('[data-ref-preset]').forEach(function (btn) {
+          var preset = btn.getAttribute('data-ref-preset');
+          var match =
+            (preset === 'today' && selectedDateStr === todayStr) ||
+            (preset === 'yearEnd' && selectedDateStr === yearEndStr) ||
+            (preset === 'nextYearStart' && selectedDateStr === nextStartStr);
+          btn.classList.toggle('is-active', match);
+        });
+      }
+
+      // Event bindings
+      function sanitizeDigits(el, maxLen) {
+        var digits = el.value.replace(/\D/g, '').slice(0, maxLen);
+        if (el.value !== digits) el.value = digits;
+        return digits;
+      }
+
+      elYear.addEventListener('input', function () {
+        var v = sanitizeDigits(elYear, 4);
+        isSampleState = false;
+        if (v.length === 4) {
+          elMonth.focus();
+          elMonth.select();
+        }
+        elFastDob.value = v + (elMonth.value ? pad2(elMonth.value) : '') + (elDay.value ? pad2(elDay.value) : '');
+        if (v.length === 4 && elMonth.value && elDay.value) runCalculation(false);
+      });
+
+      elMonth.addEventListener('input', function () {
+        var v = sanitizeDigits(elMonth, 2);
+        isSampleState = false;
+        if (v.length === 2 || (v.length === 1 && parseInt(v, 10) >= 2)) {
+          elDay.focus();
+          elDay.select();
+        }
+        if (elYear.value.length === 4 && v && elDay.value) runCalculation(false);
+      });
+
+      elDay.addEventListener('input', function () {
+        var v = sanitizeDigits(elDay, 2);
+        isSampleState = false;
+        if (elYear.value.length === 4 && elMonth.value && v) runCalculation(false);
+      });
+
+      elFastDob.addEventListener('input', function () {
+        var digits = sanitizeDigits(elFastDob, 8);
+        isSampleState = false;
+        if (digits.length >= 4) elYear.value = digits.slice(0, 4);
+        if (digits.length >= 6) elMonth.value = digits.slice(4, 6);
+        if (digits.length === 8) {
+          elDay.value = digits.slice(6, 8);
+          runCalculation(true);
+        }
+      });
+
+      elRefDate.addEventListener('change', function () {
+        syncPresetButtons(elRefDate.value);
+        runCalculation(false);
+        renderSavedProfiles();
+      });
+
+      document.querySelectorAll('[data-ref-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var today = getTodayParts();
+          var preset = btn.getAttribute('data-ref-preset');
+          if (preset === 'today') {
+            elRefDate.value = formatDateISO(today.y, today.m, today.d);
+          } else if (preset === 'yearEnd') {
+            elRefDate.value = formatDateISO(today.y, 12, 31);
+          } else if (preset === 'nextYearStart') {
+            elRefDate.value = formatDateISO(today.y + 1, 1, 1);
+          }
+          syncPresetButtons(elRefDate.value);
+          runCalculation(false);
+          renderSavedProfiles();
+        });
+      });
+
+      elForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (runCalculation(true)) {
+          showToast('만 나이 계산이 완료되었습니다.');
+        }
+      });
+
+      document.getElementById('btnReset').addEventListener('click', function () {
+        var today = getTodayParts();
+        elYear.value = '';
+        elMonth.value = '';
+        elDay.value = '';
+        elFastDob.value = '';
+        elRefDate.value = formatDateISO(today.y, today.m, today.d);
+        syncPresetButtons(elRefDate.value);
+        clearFieldErrorStyles();
+        elYear.focus();
+        showToast('입력값을 초기화했습니다.');
+      });
+
+      document.getElementById('btnCopyResult').addEventListener('click', function () {
+        if (!lastComputed) return;
+        var r = lastComputed;
+        var text =
+          '[만 나이 계산 결과]\n' +
+          '생년월일: ' + r.birth.y + '년 ' + r.birth.m + '월 ' + r.birth.d + '일 (' + r.birthWeekday + ')\n' +
+          '기준일: ' + r.ref.y + '년 ' + r.ref.m + '월 ' + r.ref.d + '일\n' +
+          '만 나이: 만 ' + r.manAge + '세 (' + r.exact.years + '세 ' + r.exact.months + '개월 ' + r.exact.days + '일)\n' +
+          '연 나이: ' + r.yearAge + '세 / 세는 나이: ' + r.koreanAge + '세\n' +
+          '띠·별자리: ' + r.zodiac.animal + ' (' + r.zodiac.ganji + ') · ' + r.starSign + '\n' +
+          '다음 생일: ' + (r.birthdayState === 'today' ? '오늘 (D-DAY)' : 'D-' + r.daysUntilBday);
+        copyText(text, '계산 결과를 클립보드에 복사했습니다.');
+      });
+
+      document.getElementById('btnShareTop').addEventListener('click', function () {
+        copyText(window.location.href, '페이지 링크를 복사했습니다.');
+      });
+
+      // Save profile inline UI
+      document.getElementById('btnToggleSave').addEventListener('click', function () {
+        if (!lastComputed || !runCalculation(true)) return;
+        elSaveInlineForm.hidden = false;
+        elSaveLabelInput.value = '';
+        elSaveLabelInput.focus();
+      });
+
+      document.getElementById('btnCancelSave').addEventListener('click', function () {
+        elSaveInlineForm.hidden = true;
+      });
+
+      document.getElementById('btnConfirmSave').addEventListener('click', function () {
+        if (!lastComputed) return;
+        var label = elSaveLabelInput.value.trim() || (lastComputed.birth.y + '년생');
+        var list = loadSavedProfiles();
+        list.unshift({
+          label: label,
+          y: lastComputed.birth.y,
+          m: lastComputed.birth.m,
+          d: lastComputed.birth.d
+        });
+        if (list.length > MAX_SAVED) list = list.slice(0, MAX_SAVED);
+        saveProfiles(list);
+        elSaveInlineForm.hidden = true;
+        renderSavedProfiles();
+        showToast('"' + label + '" 정보를 기기에 저장했습니다.');
+      });
+
+      elSaveLabelInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('btnConfirmSave').click();
+        }
+      });
+
+      // Table filters
+      document.querySelectorAll('[data-age-filter]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('[data-age-filter]').forEach(function (t) {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected', 'true');
+          activeFilter = tab.getAttribute('data-age-filter');
+          var ref = parseISODate(elRefDate.value) || getTodayParts();
+          renderAgeTable(ref.y, lastComputed ? lastComputed.birth.y : null);
+        });
+      });
+
+      elYearSearch.addEventListener('input', function () {
+        sanitizeDigits(elYearSearch, 4);
+        var ref = parseISODate(elRefDate.value) || getTodayParts();
+        renderAgeTable(ref.y, lastComputed ? lastComputed.birth.y : null);
+      });
+
+      // Modal for Privacy Policy & About (AdSense approval essential)
+      function openModal(title, html) {
+        elInfoModalTitle.textContent = title;
+        elInfoModalBody.innerHTML = html;
+        elInfoModal.hidden = false;
+      }
+
+      document.getElementById('btnOpenPrivacy').addEventListener('click', function () {
+        openModal(
+          '개인정보처리방침',
+          '<p>만나이계산기(이하 본 서비스)는 이용자의 개인정보를 최소한으로 다루며, 모든 나이 계산 처리는 사용자의 웹 브라우저 내부에서만 이루어집니다.</p>' +
+          '<h3>1. 수집하는 개인정보 항목</h3>' +
+          '<p>본 서비스는 회원가입을 요구하지 않으며, 입력하신 생년월일과 기준일을 외부 서버로 전송하거나 저장하지 않습니다. \'목록에 저장\' 기능을 사용할 경우에만 현재 기기의 브라우저 저장소(localStorage)에 보관되며 언제든 삭제할 수 있습니다.</p>' +
+          '<h3>2. 광고 게재 및 쿠키 안내</h3>' +
+          '<p>본 서비스는 무료 운영을 위해 Google AdSense 등 제3자 광고 서비스를 게재할 수 있으며, 광고 사업자는 관심 기반 광고 제공을 위해 브라우저 쿠키를 사용할 수 있습니다. 이용자는 브라우저 설정에서 쿠키 저장을 거부할 수 있습니다.</p>' +
+          '<h3>3. 문의 및 개정 안내</h3>' +
+          '<p>운영 관련 안내나 개인정보처리방침 변경 사항은 본 페이지를 통해 고지합니다. (배포 시 운영자 이메일을 이곳에 기입하세요.)</p>'
+        );
+      });
+
+      document.getElementById('btnOpenAbout').addEventListener('click', function () {
+        openModal(
+          '서비스 안내',
+          '<p>만나이계산기는 2023년 6월 28일부터 시행된 만 나이 통일법 기준에 맞추어 정확한 만 나이, 연 나이, 세는 나이, 12지신 띠, 별자리, 다음 생일 D-day를 빠르게 확인할 수 있는 무료 웹 도구입니다.</p>' +
+          '<h3>정확도 및 법적 유의사항</h3>' +
+          '<p>계산 결과는 양력 기준 참고용 정보입니다. 병역·취학·연금·계약 등 공식 절차가 필요한 경우 해당 기관 또는 관련 법령의 최종 기준을 확인해 주세요.</p>'
+        );
+      });
+
+      document.getElementById('btnCloseModal').addEventListener('click', function () {
+        elInfoModal.hidden = true;
+      });
+
+      elInfoModal.addEventListener('click', function (e) {
+        if (e.target === elInfoModal) elInfoModal.hidden = true;
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !elInfoModal.hidden) elInfoModal.hidden = true;
+      });
+
+      // Theme toggle (light / dark mode)
+      var THEME_KEY = 'man_nai_theme';
+      var elBtnTheme = document.getElementById('btnThemeToggle');
+      var elThemeLabel = document.getElementById('themeToggleLabel');
+      var elMetaTheme = document.getElementById('metaThemeColor');
+
+      function applyTheme(theme, persist) {
+        var next = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        if (elBtnTheme) elBtnTheme.setAttribute('aria-pressed', next === 'dark' ? 'true' : 'false');
+        if (elThemeLabel) elThemeLabel.textContent = next === 'dark' ? '화이트모드' : '다크모드';
+        if (elMetaTheme) elMetaTheme.setAttribute('content', next === 'dark' ? '#0B0F17' : '#1D4ED8');
+        if (persist) {
+          try {
+            localStorage.setItem(THEME_KEY, next);
+          } catch (_e) {
+            // ignore storage errors
+          }
+        }
+      }
+
+      if (elBtnTheme) {
+        elBtnTheme.addEventListener('click', function () {
+          var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          var next = current === 'dark' ? 'light' : 'dark';
+          applyTheme(next, true);
+          showToast(next === 'dark' ? '다크모드로 전환했습니다.' : '화이트모드로 전환했습니다.');
+        });
+      }
+
+      // Initialize
+      (function init() {
+        var currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+        applyTheme(currentTheme, false);
+
+        var today = getTodayParts();
+        var todayStr = formatDateISO(today.y, today.m, today.d);
+        var todayWeekday = WEEKDAYS[new Date(toUTC(today.y, today.m, today.d)).getUTCDay()];
+
+        elTodayMeta.textContent = '오늘 ' + today.y + '.' + pad2(today.m) + '.' + pad2(today.d) + ' (' + todayWeekday.replace('요일', '') + ')';
+        elFooterYear.textContent = String(today.y);
+        elRefDate.value = todayStr;
+
+        // Pre-fill clear example so first screen is immediately meaningful
+        elYear.value = '1995';
+        elMonth.value = '05';
+        elDay.value = '15';
+        elFastDob.value = '19950515';
+
+        runCalculation(false);
+        renderSavedProfiles();
+      })();
+    })();
+  </script>
+</body>
+</html>
